@@ -8,8 +8,13 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
-// Mount routers
-app.use('/api/auth', require('./auth'));
+//import both the router and the authMiddleware from auth.js
+const { router: authRouter } = require('./auth');
+const tripsRouter = require('./trips');
+
+// Mount routes
+app.use('/api/auth', authRouter);
+app.use('/api/trips', tripsRouter);
 
 // Test route
 app.get('/api/health', (req, res) => {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-function Login({ onSwitchToCreate }) {
+function Login({ onSwitchToCreate, onLoginSuccess }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
@@ -22,7 +22,7 @@ function Login({ onSwitchToCreate }) {
 
       if (response.ok) {
         localStorage.setItem('token', data.token);
-        setMessage('Logged in successfully!');
+        if (onLoginSuccess) onLoginSuccess();
       } else {
         setMessage(data.error || 'Something went wrong');
       }
@@ -77,7 +77,7 @@ const styles = {
   form: { display: 'flex', flexDirection: 'column' },
   label: { color: 'black', textAlign: 'left', fontSize: '14px', marginBottom: '6px', fontWeight: '500' },
   input: { padding: '14px', marginBottom: '18px', border: '1px solid #ccc', borderRadius: '10px', fontSize: '16px' },
-  button: { padding: '14px', background: '#96bff1', color: '#102a43', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #75a8e8', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center' , width: '200px', marginTop: '10px'},
+  button: { padding: '14px', background: '#96bff1', color: '#102a43', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #75a8e8', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px'},
   linkButton: { background: 'none', border: 'none', color: '#244f85', textDecoration: 'underline', fontSize: '15px', cursor: 'pointer' },
   message: { padding: '12px', borderRadius: '8px', marginBottom: '10px', fontSize: '14px', textAlign: 'center', marginTop: '16px' },
 };

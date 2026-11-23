@@ -1,0 +1,124 @@
+import { useState } from 'react';
+
+function AddTrip({ onBack, onTripCreated }) {
+  const [tripTitle, setTripTitle] = useState('');
+  const [totalBudget, setTotalBudget] = useState('');
+  const [categoryLimits, setCategoryLimits] = useState([{ category: '', limit_amount: '', isCustom: false }]);
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+  const presetCategories = ['Food', 'Shopping', 'Hotel', 'Transport', 'Activities', 'Other'];
+
+  const addCategory = () => {
+    setCategoryLimits([...categoryLimits, { category: '', limit_amount: '', isCustom: false }]);
+  };
+
+  const updateCategory = (index, field, value) => {
+    const updated = [...categoryLimits];
+    if (field === 'category' && value === 'custom') {
+      updated[index].isCustom = true;
+      updated[index].category = '';
+    } else {
+      updated[index][field] = value;
+    }
+    setCategoryLimits(updated);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setMessage('');
+    setLoading(true);
+
+    const limits = categoryLimits
+      .filter(l => l.category && l.limit_amount)
+      .map(l => ({ category: l.category, limit_amount: parseFloat(l.limit_amount) }));
+
+    try {
+      const token = localStorage.getItem('token');
+      const response = await fetch(`${API_URL}/api/trips`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          trip_title: tripTitle,
+          total_budget: parseFloat(totalBudget),
+          category_limits: limits.length === 1 ? limits[0] : limits
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setMessage('Trip created!');
+        if (onTripCreated) onTripCreated();
+      } else {
+        setMessage(data.error || 'Could not create trip');
+      }
+    } catch (err) {
+      setMessage('Could not connect to server');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div style={styles.page}>
+      <button onClick={onBack} style={styles.backButton}>←</button>
+      <h2 style={styles.title}>Add New Trip</h2>
+
+      <form onSubmit={handleSubmit}>
+        <label style={styles.label}>Trip Title</label>
+        <input type="text" placeholder="e.g., 2026 Fall Trip" value={tripTitle} onChange={(e) => setTripTitle(e.target.value)} required style={styles.input} />
+
+        <label style={styles.label}>Total Budget</label>
+        <div style={styles.amountWrap}>
+          <span style={styles.dollar}>$</span>
+          <input type="number" min="0" step="0.01" placeholder="0.00" value={totalBudget} onChange={(e) => setTotalBudget(e.target.value)} required style={{ ...styles.input, paddingLeft: '28px' }} />
+        </div>
+
+        <label style={styles.label}>Category Spending Limits</label>
+        {categoryLimits.map((limit, index) => (
+          <div key={index} style={styles.limitRow}>
+            {limit.isCustom ? (
+              <input type="text" placeholder="Custom category" value={limit.category} onChange={(e) => updateCategory(index, 'category', e.target.value)} style={{ ...styles.input, flex: 2, marginRight: '8px', marginBottom: 0 }} />
+            ) : (
+              <select value={limit.category} onChange={(e) => updateCategory(index, 'category', e.target.value)} style={{ ...styles.input, flex: 2, marginRight: '8px', marginBottom: 0 }}>
+                <option value="">Category</option>
+                {presetCategories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+                <option value="custom">+ Add custom...</option>
+              </select>
+            )}
+            <div style={{ ...styles.amountWrap, flex: 1 }}>
+              <span style={styles.dollar}>$</span>
+              <input type="number" min="0" max={totalBudget} step="0.01" placeholder="Limit" value={limit.limit_amount} onChange={(e) => updateCategory(index, 'limit_amount', e.target.value)} style={{ ...styles.input, paddingLeft: '24px', marginBottom: 0 }} />
+            </div>
+          </div>
+        ))}
+
+        <button type="button" onClick={addCategory} style={styles.addCategory}>+ Add Category</button>
+        <button type="submit" disabled={loading} style={styles.button}>{loading ? 'Creating...' : 'Create Trip'}</button>
+      </form>
+
+      {message && <p style={styles.message}>{message}</p>}
+    </div>
+  );
+}
+
+const styles = {
+  page: { padding: '24px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
+  backButton: { position: 'absolute', top: '24px', left: '24px', background: 'none', border: 'none', fontSize: '28px', cursor: 'pointer', lineHeight: '1' },
+  title: { textAlign: 'center', fontSize: '20px', margin: '0 0 30px', fontWeight: '600', padding: '0 40px' },
+  label: { textAlign: 'left', color: 'black', display: 'block', fontSize: '14px', marginBottom: '6px', fontWeight: '500' },
+  input: { width: '100%', padding: '12px', border: '1px solid #ccc', borderRadius: '8px', fontSize: '15px', boxSizing: 'border-box' },
+  amountWrap: { position: 'relative' },
+  dollar: { position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', fontWeight: '600' },
+  limitRow: { display: 'flex', alignItems: 'center', marginBottom: '8px' },
+  addCategory: { background: 'none', border: 'none', color: '#244f85', cursor: 'pointer', marginBottom: '20px', fontSize: '14px' },
+  button: { width: '100%', padding: '14px', background: '#96bff1', color: '#102a43', boxShadow: '0 1px 2px rgba(0,0,0,0.08)', border: '1px solid #75a8e8', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', marginTop: '10px' },
+  message: { textAlign: 'center', marginTop: '16px' }
+};
+
+export default AddTrip;

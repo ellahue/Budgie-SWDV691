@@ -7,7 +7,6 @@ const pool = new Pool({
 });
 
 module.exports = pool;
-
 const createTables = async () => {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS "user" (
@@ -17,7 +16,33 @@ const createTables = async () => {
       name VARCHAR(100)
     );
   `);
-  console.log("Tables ready");
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS "trip" (
+      trip_id SERIAL PRIMARY KEY,
+      user_id INTEGER REFERENCES "user"(user_id) ON DELETE CASCADE,
+      trip_title VARCHAR(100) UNIQUE NOT NULL,
+      total_budget NUMERIC(10, 2) NOT NULL
+    );
+  `);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS "category_limit" (
+      category_limit_id SERIAL PRIMARY KEY,
+      trip_id INTEGER REFERENCES "trip"(trip_id) ON DELETE CASCADE,
+      category VARCHAR(50) NOT NULL,
+      limit_amount NUMERIC(12,2) NOT NULL
+    );
+  `);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS "expense" (
+      expense_id SERIAL PRIMARY KEY,
+      trip_id INTEGER REFERENCES "trip"(trip_id) ON DELETE CASCADE,
+      amount NUMERIC(12, 2) NOT NULL,
+      category VARCHAR(50) DEFAULT 'Uncategorized',
+      title VARCHAR(50) NOT NULL,
+      date DATE NOT NULL,
+      description TEXT
+    );
+  `);
 };
 
 createTables();
