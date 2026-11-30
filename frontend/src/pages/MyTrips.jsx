@@ -4,6 +4,7 @@ function MyTrips({ onAddTrip, onSelectTrip }) {
   const [trips, setTrips] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [selectedTripId, setSelectedTripId] = useState(null);
 
   const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
@@ -51,7 +52,7 @@ function MyTrips({ onAddTrip, onSelectTrip }) {
           <div
             key={trip.trip_id}
             style={styles.card}
-            onClick={() => onSelectTrip && onSelectTrip(trip.trip_id)}
+            onClick={() => onSelectTrip(trip.trip_id)}
           >
             <div style={styles.cardHeader}>
               <span style={styles.tripTitle}>{trip.trip_title}</span>
