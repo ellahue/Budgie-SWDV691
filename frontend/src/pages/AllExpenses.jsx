@@ -1,5 +1,10 @@
 import { useState, useEffect } from 'react';
 
+function formatDate(dateString) {
+  if (!dateString) return '';
+  return new Date(dateString).toLocaleDateString();
+}
+
 function AllExpenses({ trip_id, onBack, onAddExpense, onEditExpense }) {
   const [expenses, setExpenses] = useState([]);
   const [trip, setTrip] = useState(null);
@@ -26,7 +31,8 @@ function AllExpenses({ trip_id, onBack, onAddExpense, onEditExpense }) {
   }, [trip_id, API_URL]);
 
   const handleDelete = async (expense_id) => {
-    if (!window.confirm('Delete this expense?')) return;
+    const expense = expenses.find(e => e.expense_id === expense_id);
+    if (!window.confirm(`Are you sure you want to delete the expense: "${expense.title || expense.category}" on "${formatDate(expense.date)}" for "$${expense.amount}"?`)) return;
     try {
       const token = localStorage.getItem('token');
       await fetch(`${API_URL}/api/expenses/${expense_id}`, {
@@ -57,7 +63,7 @@ function AllExpenses({ trip_id, onBack, onAddExpense, onEditExpense }) {
         <div key={exp.expense_id} style={styles.expenseCard}>
           <div style={styles.expHeader}>
             <span style={styles.expTitle}>{exp.title || exp.category}</span>
-            <span style={styles.expDate}>{exp.date}</span>
+            <span style={styles.expDate}>{formatDate(exp.date)}</span>
           </div>
           <div style={styles.expMeta}>Category: {exp.category}</div>
           {exp.description && <div style={styles.expDesc}>{exp.description}</div>}
@@ -75,7 +81,7 @@ function AllExpenses({ trip_id, onBack, onAddExpense, onEditExpense }) {
 }
 
 const styles = {
-  page: { padding: '20px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
+  page: {  background: '#f7fafd', padding: '20px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
   backButton: { position: 'absolute', top: '16px', left: '16px', background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer' },
   title: { textAlign: 'center', fontSize: '20px', margin: '10px 0 16px' },
   summary: { color: 'black', textAlign: 'center', marginBottom: '16px', fontSize: '14px' },

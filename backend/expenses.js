@@ -120,7 +120,7 @@ router.delete('/:expense_id', authMiddleware, async (req, res) => {
   try {
     const check = await pool.query(
       `SELECT e.expense_id
-       FROM  e
+       FROM  expense e
        JOIN "trip" t ON e.trip_id = t.trip_id
        WHERE e.expense_id = $1 AND t.user_id = $2`,
       [expense_id, user_id]

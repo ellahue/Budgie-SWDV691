@@ -3,25 +3,20 @@ import { useState } from 'react';
 function AddTrip({ onBack, onTripCreated }) {
   const [tripTitle, setTripTitle] = useState('');
   const [totalBudget, setTotalBudget] = useState('');
-  const [categoryLimits, setCategoryLimits] = useState([{ category: '', limit_amount: '', isCustom: false }]);
+  const [categoryLimits, setCategoryLimits] = useState([{ category: '', limit_amount: '' }]);
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
   const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
-  const presetCategories = ['Food', 'Shopping', 'Hotel', 'Transport', 'Activities', 'Other'];
+  const categories = ['Food', 'Shopping', 'Hotel', 'Transport', 'Activities', 'Other'];
 
   const addCategory = () => {
-    setCategoryLimits([...categoryLimits, { category: '', limit_amount: '', isCustom: false }]);
+    setCategoryLimits([...categoryLimits, { category: '', limit_amount: '' }]);
   };
 
   const updateCategory = (index, field, value) => {
     const updated = [...categoryLimits];
-    if (field === 'category' && value === 'custom') {
-      updated[index].isCustom = true;
-      updated[index].category = '';
-    } else {
-      updated[index][field] = value;
-    }
+    updated[index][field] = value;
     setCategoryLimits(updated);
   };
 
@@ -82,23 +77,19 @@ function AddTrip({ onBack, onTripCreated }) {
         <label style={styles.label}>Category Spending Limits</label>
         {categoryLimits.map((limit, index) => (
           <div key={index} style={styles.limitRow}>
-            {limit.isCustom ? (
-              <input type="text" placeholder="Custom category" value={limit.category} onChange={(e) => updateCategory(index, 'category', e.target.value)} style={{ ...styles.input, flex: 2, marginRight: '8px', marginBottom: 0 }} />
-            ) : (
-              <select value={limit.category} onChange={(e) => updateCategory(index, 'category', e.target.value)} style={{ ...styles.input, flex: 2, marginRight: '8px', marginBottom: 0 }}>
-                <option value="">Category</option>
-                {presetCategories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
-                <option value="custom">+ Add custom...</option>
-              </select>
-            )}
-            <div style={{ ...styles.amountWrap, flex: 1 }}>
+            <select value={limit.category} onChange={(e) => updateCategory(index, 'category', e.target.value)} style={styles.categorySelect}>
+              <option value="">Category</option>
+              {categories.map(cat => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
+            </select>
+            <div style={styles.amountWrap}>
               <span style={styles.dollar}>$</span>
-              <input type="number" min="0" max={totalBudget} step="0.01" placeholder="Limit" value={limit.limit_amount} onChange={(e) => updateCategory(index, 'limit_amount', e.target.value)} style={{ ...styles.input, paddingLeft: '24px', marginBottom: 0 }} />
+              <input type="number" min="0" step="0.01" placeholder="Limit" value={limit.limit_amount} onChange={(e) => updateCategory(index, 'limit_amount', e.target.value)} style={styles.limitInput} />
             </div>
           </div>
         ))}
 
-        <button type="button" onClick={addCategory} style={styles.addCategory}>+ Add Category</button>
         <button type="submit" disabled={loading} style={styles.button}>{loading ? 'Creating...' : 'Create Trip'}</button>
       </form>
 
@@ -108,7 +99,7 @@ function AddTrip({ onBack, onTripCreated }) {
 }
 
 const styles = {
-  page: { padding: '24px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
+  page: {  background: '#f7fafd', padding: '24px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
   backButton: { position: 'absolute', top: '24px', left: '24px', background: 'none', border: 'none', fontSize: '28px', cursor: 'pointer', lineHeight: '1' },
   title: { textAlign: 'center', fontSize: '20px', margin: '0 0 30px', fontWeight: '600', padding: '0 40px' },
   label: { textAlign: 'left', color: 'black', display: 'block', fontSize: '14px', marginBottom: '6px', fontWeight: '500' },
@@ -116,7 +107,8 @@ const styles = {
   amountWrap: { position: 'relative' },
   dollar: { position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', fontWeight: '600' },
   limitRow: { display: 'flex', alignItems: 'center', marginBottom: '8px' },
-  addCategory: { background: 'none', border: 'none', color: '#244f85', cursor: 'pointer', marginBottom: '20px', fontSize: '14px' },
+  categorySelect: { flex: 2, marginRight: '8px', padding: '12px', border: '1px solid #ccc', borderRadius: '8px', fontSize: '15px' },
+  limitInput: { flex: 1, padding: '12px 12px 12px 24px', border: '1px solid #ccc', borderRadius: '8px', fontSize: '15px' },
   button: { width: '100%', padding: '14px', background: '#96bff1', color: '#102a43', boxShadow: '0 1px 2px rgba(0,0,0,0.08)', border: '1px solid #75a8e8', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', marginTop: '10px' },
   message: { textAlign: 'center', marginTop: '16px' }
 };

@@ -75,7 +75,7 @@ function MyTrips({ onAddTrip, onSelectTrip }) {
 }
 
 const styles = {
-  page: { padding: '24px', maxWidth: '480px', margin: '0 auto' },
+  page: {  background: '#f7fafd', padding: '24px', maxWidth: '480px', margin: '0 auto' },
   title: { textAlign: 'center', fontSize: '24px', letterSpacing: '0.4px', fontWeight: '700', marginBottom: '20px', color: '#001b72' },
   addButton: { width: '70%', padding: '14px', background: '#b2d2fd', color: '#131313', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
   card: { background: 'white', border: '1px solid #ccc', borderRadius: '5px', padding: '16px', marginBottom: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', cursor: 'pointer'},

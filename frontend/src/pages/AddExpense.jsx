@@ -85,7 +85,7 @@ function AddExpense({ trip_id, onBack, onExpenseAdded }) {
 }
 
 const styles = {
-  page: { padding: '20px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
+  page: {  background: '#f7fafd', padding: '20px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
   backButton: { position: 'absolute', top: '16px', left: '16px', background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer' },
   title: { textAlign: 'center', fontSize: '20px', margin: '10px 0 24px' },
   label: { textAlign: 'left', display: 'block', fontSize: '14px', marginBottom: '6px', fontWeight: '500' },
