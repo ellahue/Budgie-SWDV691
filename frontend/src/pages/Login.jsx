@@ -77,7 +77,7 @@ const styles = {
   form: { display: 'flex', flexDirection: 'column' },
   label: { color: 'black', textAlign: 'left', fontSize: '14px', marginBottom: '6px', fontWeight: '500' },
   input: { padding: '14px', marginBottom: '18px', border: '1px solid #ccc', borderRadius: '10px', fontSize: '16px' },
-  button: { padding: '14px', background: '#96bff1', color: '#102a43', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #75a8e8', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px'},
+  button: { width: '30%', padding: '14px', background: '#b2d2fd', color: '#131313', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginBottom: '10px' },
   linkButton: { background: 'none', border: 'none', color: '#244f85', textDecoration: 'underline', fontSize: '15px', cursor: 'pointer' },
   message: { padding: '12px', borderRadius: '8px', marginBottom: '10px', fontSize: '14px', textAlign: 'center', marginTop: '16px' },
 };

@@ -1,5 +1,15 @@
 import { useState, useEffect } from 'react';
 
+function getBudgetColors(percentUsed, remaining) {
+  const isOver = remaining < 0 || percentUsed > 100;
+  const isApproaching = !isOver && percentUsed >= 85;
+
+  return {
+    remaining: isOver ? '#f05754' : isApproaching ? '#abf82f' : '#3fb547',
+    progressFill: isOver ? '#fb908f' : isApproaching ? '#e2ffad' : '#99ffa0',
+  };
+}
+
 function MyTrips({ onAddTrip, onSelectTrip }) {
   const [trips, setTrips] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -48,7 +58,9 @@ function MyTrips({ onAddTrip, onSelectTrip }) {
       {trips.length === 0 ? (
         <p style={styles.empty}>No trips yet. Create your first trip!</p>
       ) : (
-        trips.map(trip => (
+        trips.map(trip => {
+          const colors = getBudgetColors(trip.percent_used, trip.remaining);
+          return (
           <div
             key={trip.trip_id}
             style={styles.card}
@@ -56,19 +68,20 @@ function MyTrips({ onAddTrip, onSelectTrip }) {
           >
             <div style={styles.cardHeader}>
               <span style={styles.tripTitle}>{trip.trip_title}</span>
-              <span style={styles.remaining}>${trip.remaining} remaining</span>
+              <span style={{...styles.remaining, color: colors.remaining}}>${trip.remaining} remaining</span>
             </div>
             <div style={styles.progressBar}>
               <div
-                style={{
-                  ...styles.progressFill,
-                  width: `${Math.min(trip.percent_used, 100)}%`
+                style={{...styles.progressFill,
+                  width: `${Math.min(trip.percent_used, 100)}%`,
+                  background: colors.progressFill
                 }}
               />
             </div>
             <div style={styles.percent}>{trip.percent_used}%</div>
           </div>
-        ))
+        );
+      })
       )}
     </div>
   );
@@ -77,13 +90,13 @@ function MyTrips({ onAddTrip, onSelectTrip }) {
 const styles = {
   page: {  background: '#f7fafd', padding: '24px', maxWidth: '480px', margin: '0 auto' },
   title: { textAlign: 'center', fontSize: '24px', letterSpacing: '0.4px', fontWeight: '700', marginBottom: '20px', color: '#001b72' },
-  addButton: { width: '70%', padding: '14px', background: '#b2d2fd', color: '#131313', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
+  addButton: { width: '70%', padding: '14px', background: '#acd0ff', color: '#000000', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
   card: { background: 'white', border: '1px solid #ccc', borderRadius: '5px', padding: '16px', marginBottom: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', cursor: 'pointer'},
   cardHeader: { display: 'flex', justifyContent: 'space-between', marginBottom: '10px' },
   tripTitle: { color: 'black', fontWeight: '600', fontSize: '20px' },
-  remaining: { fontWeight: '600', color: '#5a80fc' },
-  progressBar: { height: '8px', background: '#eee', borderRadius: '4px', overflow: 'hidden' },
-  progressFill: { height: '100%', background: '#96bff1' },
+  remaining: { fontWeight: '600' },
+  progressBar: { height: '6px', background: '#eee', borderRadius: '4px', overflow: 'hidden' },
+  progressFill: { height: '100%' },
   percent: { textAlign: 'right', fontSize: '12px', color: '#333', marginTop: '4px' },
   empty: { textAlign: 'center', color: '#666', marginTop: '40px' }
 };

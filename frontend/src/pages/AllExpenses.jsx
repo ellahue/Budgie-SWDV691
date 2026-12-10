@@ -75,27 +75,27 @@ function AllExpenses({ trip_id, onBack, onAddExpense, onEditExpense }) {
         </div>
       ))}
 
-      <button onClick={onAddExpense} style={styles.addButton}>Add New Expense</button>
+      <button onClick={onAddExpense} style={styles.addButton}>+Add Expense</button>
     </div>
   );
 }
 
 const styles = {
-  page: {  background: '#f7fafd', padding: '20px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
+  page: {  minHeight: '100dvh', background: '#f7fafd', padding: '20px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
   backButton: { position: 'absolute', top: '16px', left: '16px', background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer' },
-  title: { textAlign: 'center', fontSize: '20px', margin: '10px 0 16px' },
+  title: { textAlign: 'center', fontSize: '20px', letterSpacing: '0.4px', margin: '10px 0 16px' },
   summary: { color: 'black', textAlign: 'center', marginBottom: '16px', fontSize: '14px' },
-  totalSpent: { fontSize: '18px', fontWeight: '700', marginTop: '4px' },
-  expenseCard: { background: '#ffffff', borderRadius: '8px', padding: '12px', marginBottom: '10px', position: 'relative' },
+  totalSpent: { color: "#5a80fc", fontSize: '18px', fontWeight: '700', marginTop: '4px' },
+  expenseCard: { border: "1px solid #ccc", background: '#ffffff', borderRadius: '8px', padding: '12px', marginBottom: '10px', position: 'relative', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)' },
   expHeader: { display: 'flex', justifyContent: 'space-between', fontWeight: '600' },
-  expTitle: { fontSize: '15px' },
+  expTitle: { color: "#000000", fontSize: '16px' },
   expDate: { fontSize: '13px', color: '#666' },
-  expMeta: { fontSize: '13px', color: '#555', marginTop: '4px' },
+  expMeta: { fontSize: '14px', color: '#555', marginTop: '4px' },
   expDesc: { fontSize: '13px', color: '#777', marginTop: '2px' },
-  expAmount: { position: 'absolute', right: '12px', top: '36px', fontWeight: '600' },
+  expAmount: { color: "#5a80fc", position: 'absolute', right: '12px', top: '36px', fontWeight: '600' },
   expActions: { textAlign: 'right', marginTop: '8px' },
   linkBtn: { background: 'none', border: 'none', color: '#244f85', fontSize: '13px', cursor: 'pointer', marginLeft: '10px' },
-  addButton: { width: '100%', padding: '12px', background: 'white', border: '1px solid #ccc', borderRadius: '10px', marginTop: '16px', cursor: 'pointer' }
+  addButton: { width: '70%', padding: '14px', background: '#acd0ff', color: '#000000', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
 };
 
 export default AllExpenses;

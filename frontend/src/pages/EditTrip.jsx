@@ -8,7 +8,7 @@ function EditTrip({ trip_id, onBack, onTripUpdated }) {
   const [loading, setLoading] = useState(true);
 
   const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
-  const categories = ['Food', 'Shopping', 'Hotel', 'Transport', 'Activities', 'Other'];
+  const categories = ['Food', 'Shopping', 'Lodging', 'Transport', 'Activities', 'Other'];
 
 useEffect(() => {
     const loadTrip = async () => {
@@ -20,7 +20,6 @@ useEffect(() => {
 
         if (res.ok) {
           const data = await res.json();
-          // Fill the form with existing data
           setTripTitle(data.trip_title || '');
           setTotalBudget(data.total_budget || '');
           setCategoryLimits(data.category_limits?.length > 0
@@ -119,7 +118,7 @@ useEffect(() => {
             </div>
           </div>
         ))}
-
+        <button type="button" onClick={addCategory} style={styles.addCategory}>+ Add Category</button>
         <button type="submit" disabled={loading} style={styles.button}>{loading ? 'Updating...' : 'Update Trip'}</button>
       </form>
 
@@ -129,7 +128,7 @@ useEffect(() => {
 }
 
 const styles = {
-  page: {  background: '#f7fafd', padding: '24px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
+  page: {  minHeight: '100dvh', background: '#f7fafd', padding: '24px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
   backButton: { position: 'absolute', top: '24px', left: '24px', background: 'none', border: 'none', fontSize: '28px', cursor: 'pointer', lineHeight: '1' },
   title: { textAlign: 'center', fontSize: '20px', margin: '0 0 30px', fontWeight: '600', padding: '0 40px' },
   label: { textAlign: 'left', color: 'black', display: 'block', fontSize: '14px', marginBottom: '6px', fontWeight: '500' },
@@ -139,7 +138,8 @@ const styles = {
   limitRow: { display: 'flex', alignItems: 'center', marginBottom: '8px' },
   categorySelect: { flex: 2, marginRight: '8px', padding: '12px', border: '1px solid #ccc', borderRadius: '8px', fontSize: '15px' },
   limitInput: { flex: 1, padding: '12px 12px 12px 24px', border: '1px solid #ccc', borderRadius: '8px', fontSize: '15px' },
-  button: { width: '100%', padding: '14px', background: '#96bff1', color: '#102a43', boxShadow: '0 1px 2px rgba(0,0,0,0.08)', border: '1px solid #75a8e8', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', marginTop: '10px' },
+  addCategory: { background: 'none', border: 'none', color: '#244f85', cursor: 'pointer', marginBottom: '20px', fontSize: '14px', display: 'block' },
+  button: { width: '70%', padding: '14px', background: '#acd0ff', color: '#000000', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
   message: { textAlign: 'center', marginTop: '16px' }
 };
 

@@ -62,12 +62,20 @@ router.post('/', authMiddleware, async (req, res) => {
     return res.status(400).json({ error: 'Title and total budget are required' });
   }
 
+  const existing = await pool.query(
+      'SELECT trip_id FROM trip WHERE user_id = $1 AND LOWER(trip_title) = LOWER($2)',
+      [user_id, trip_title]
+    );
+
+    if (existing.rows.length > 0) {
+      return res.status(400).json({ error: 'You already have a trip with this name' });
+    }
+
   const client = await pool.connect();
 
   try {
     await client.query('BEGIN');
 
-    // Create the trip
     const tripResult = await client.query(
       `INSERT INTO trip (user_id, trip_title, total_budget)
        VALUES ($1, $2, $3)
@@ -77,7 +85,6 @@ router.post('/', authMiddleware, async (req, res) => {
 
     const trip = tripResult.rows[0];
 
-    // Handle category limits (supports one object or an array)
     let savedLimits = [];
     const limitsArray = Array.isArray(category_limits)
       ? category_limits
@@ -97,7 +104,6 @@ router.post('/', authMiddleware, async (req, res) => {
 
     await client.query('COMMIT');
 
-    // Match your example response (single object if only one limit)
     const responseLimits = savedLimits.length === 1 ? savedLimits[0] : savedLimits;
 
     res.status(201).json({
@@ -114,7 +120,7 @@ router.post('/', authMiddleware, async (req, res) => {
     client.release();
   }
 });
-//***
+
 // GET single trip with calculations for dashboard
 router.get('/:trip_id', authMiddleware, async (req, res) => {
   const { trip_id } = req.params;
@@ -137,7 +143,7 @@ router.get('/:trip_id', authMiddleware, async (req, res) => {
     const trip = tripResult.rows[0];
     const calc = calculateBudget(trip.total_budget, trip.total_spent);
 
-const catResult = await pool.query(
+    const catResult = await pool.query(
       `SELECT
          e.category,
          SUM(e.amount) AS spent,
@@ -207,22 +213,24 @@ router.put('/:trip_id', authMiddleware, async (req, res) => {
       return res.status(404).json({ error: 'Trip not found' });
     }
 
-    // Replace category limits if provided
-    if (category_limits && Array.isArray(category_limits)) {
+    if (category_limits) {
+      const limitsArray = Array.isArray(category_limits)
+      ? category_limits
+      : [category_limits];
       await client.query('DELETE FROM category_limit WHERE trip_id = $1', [trip_id]);
-      for (const limit of category_limits) {
-        await client.query(
-          `INSERT INTO category_limit (trip_id, category, limit_amount)
-           VALUES ($1, $2, $3)`,
-          [trip_id, limit.category, limit.limit_amount]
-        );
+      for (const limit of limitsArray) {
+        if (limit.category && limit.limit_amount != null) {
+          await client.query(
+            `INSERT INTO category_limit (trip_id, category, limit_amount)
+            VALUES ($1, $2, $3)`,
+            [trip_id, limit.category, limit.limit_amount]
+          );
+        }
       }
     }
 
     await client.query('COMMIT');
 
-    // Re-fetch full trip data (reuse GET logic or call the same queries)
-    // For simplicity, redirect client to re-GET, or duplicate the GET response building here
     res.json({ message: 'Updated', trip_id: trip_id });
   } catch (err) {
     await client.query('ROLLBACK');

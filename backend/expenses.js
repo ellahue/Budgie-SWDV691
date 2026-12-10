@@ -80,7 +80,6 @@ router.put('/:expense_id', authMiddleware, async (req, res) => {
   }
 
   try {
-    // Check the expense exists and the user has access to its trip
     const check = await pool.query(
       `SELECT e.expense_id, e.trip_id
        FROM expense e

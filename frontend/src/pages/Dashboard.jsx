@@ -40,7 +40,7 @@ function Dashboard({ trip_id, onBack, onEditTrip, onAddExpense, onAllExpenses })
   if (percent >= 100) {
       categoryWarnings.push({ message: `! ${cat.category} limit reached !`, type: 'over' });
   } else if (percent >= 85) {
-      categoryWarnings.push({ message: `! approaching ${cat.category} limit of $${cat.limit} !`, type: 'approaching' });
+      categoryWarnings.push({ message: `! Approaching ${cat.category} limit of $${cat.limit} !`, type: 'approaching' });
   }
   });
 
@@ -89,7 +89,7 @@ function Dashboard({ trip_id, onBack, onEditTrip, onAddExpense, onAllExpenses })
       {categoryWarnings.length > 0 && (
         <div style={styles.categoryWarnings}>
             {categoryWarnings.map((warning, i) => (
-            <div key={i} style={{ ...styles.categoryWarning, color: warning.type === 'over' ? '#e53935' : '#ffd621' }}>{warning.message}</div>
+            <div key={i} style={{ ...styles.categoryWarning, color: warning.type === 'over' ? '#e53935' : '#f0c400' }}>{warning.message}</div>
             ))}
         </div>
       )}
@@ -120,47 +120,45 @@ function Dashboard({ trip_id, onBack, onEditTrip, onAddExpense, onAllExpenses })
       <p style={styles.noExpenses}>No expenses yet</p>
       )}
 
-      {showWarning && hasWarning && (
+      {showWarning && (isOverBudget || isApproaching) && (
         <div style={styles.warningBox}>
-            <p style={styles.warningText}>
-            {isOverBudget ? 'You are over budget!' : 'Approaching budget limit'}
-            </p>
-            <button onClick={() => setShowWarning(false)} style={styles.okButton}>
-            Okay
-            </button>
+            {(isOverBudget || isApproaching) && (
+                <p style={styles.warningText}>
+                {isOverBudget ? 'You are over budget!' : 'Approaching budget limit'}
+                </p>
+            )}
+            <button onClick={() => setShowWarning(false)} style={styles.okButton}>Okay</button>
         </div>
         )}
-
-      <button onClick={onAddExpense} style={styles.primaryButton}>Add Expense</button>
+      <button onClick={onAddExpense} style={styles.primaryButton}>+Add Expense</button>
       <button onClick={onAllExpenses} style={styles.secondaryButton}>All Expenses</button>
     </div>
   );
 }
 
 const styles = {
-  page: {  background: '#f7fafd', padding: '20px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
+  page: {  minHeight: '100dvh', background: '#f7fafd', padding: '20px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
   backButton: { position: 'absolute', top: '16px', left: '16px', background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer' },
   header: { textAlign: 'center', marginBottom: '16px' },
-  title: { fontSize: '20px', margin: '8px 0' },
-  editLink: { background: 'none', border: 'none', color: '#244f85', fontSize: '14px', cursor: 'pointer' },
+  title: { textAlign: 'center', fontSize: '24px', letterSpacing: '0.4px', fontWeight: '700', marginBottom: '10px', color: '#001b72' },
+  editLink: { textDecoration: 'underline', background: 'none', border: 'none', color: '#244f85', fontSize: '13px', cursor: 'pointer' },
   remainingBox: { background: "white", border: '1px solid #ddd', borderRadius: '10px', padding: '16px', textAlign: 'center', marginBottom: '12px' },
-  remainingLabel: { color: "black", fontSize: '13px' },
+  remainingLabel: { color: "black", fontSize: '14px'},
   remainingAmount: { fontSize: '28px', fontWeight: '700' },
   statsRow: { display: 'flex', gap: '10px', marginBottom: '16px' },
   statBox: { background: 'white', flex: 1, border: '1px solid #ddd', borderRadius: '8px', padding: '12px', textAlign: 'center' },
   statLabel: { fontSize: '14px', color: "black" },
-  statValue: { fontSize: '16px', fontWeight: '600' },
-  primaryButton: { width: '100%', padding: '12px', background: '#96bff1', border: 'none', borderRadius: '10px', fontWeight: '600', marginBottom: '20px', cursor: 'pointer' },
+  statValue: { fontSize: '16px', fontWeight: '500' },
+  primaryButton: { width: '70%', padding: '14px', background: '#b2d2fd', color: '#131313', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginBottom: '10px' },
   sectionTitle: { color: 'black', textAlign: 'center', fontSize: '16px', margin: '10px 0' },
   chartContainer: { width: '100%', height: 300, display: 'flex', justifyContent: 'center' },
   noExpenses: { textAlign: 'center', color: '#888', margin: '16px 0' },
-  secondaryButton: { width: '100%', padding: '12px', background: 'white', border: '1px solid #ccc', borderRadius: '10px', marginBottom: '16px', cursor: 'pointer' },
+  secondaryButton: { width: '70%', padding: '14px', background: '#244f85', color: '#f9f4f4', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #797979', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
   overBudgetText: { color: '#e53935', fontWeight: '700', fontSize: '14px', marginTop: '4px' },
-  warningBox: { position: 'fixed', bottom: '20px', left: '50%', transform: 'translateX(-50%)', background: '#fff3e0', border: '1px solid #ff9800', borderRadius: '10px', padding: '12px 20px', textAlign: 'center', boxShadow: '0 2px 10px rgba(0,0,0,0.1)', zIndex: 100 },
-  warningText: { margin: '0 0 8px', fontWeight: '600', color: '#ffd621' },
-  okButton: { background: '#ff9800', color: 'white', border: 'none', padding: '6px 16px', borderRadius: '6px', cursor: 'pointer' },
-  categoryWarnings: { marginBottom: '9px' },
-  categoryWarning: { fontWeight: '700', fontSize: '14px', textAlign: 'center', margin: '4px 0' },
+  warningBox: { position: 'fixed', bottom: '20px', left: '50%', transform: 'translateX(-50%)', background: '#fff5e0', border: '1px solid #e53935', borderRadius: '10px', padding: '12px 20px', textAlign: 'center', boxShadow: '0 2px 10px rgba(0,0,0,0.1)', zIndex: 100 },
+  warningText: { margin: '0 0 8px', fontWeight: '600', color: '#c7312f' },
+  okButton: { background: '#e53935', color: 'white', border: 'none', padding: '6px 16px', borderRadius: '6px', cursor: 'pointer' },
+  categoryWarning: { marginBottom: '9px', fontWeight: '700', fontSize: '14px', textAlign: 'center', margin: '4px 0' },
 };
 
 export default Dashboard;
