@@ -61,7 +61,7 @@ const styles = {
   createTitle: { textAlign: 'center', fontSize: '20px', margin: '0 0 30px', fontWeight: '600', padding: '0 40px' },
   label: { color: 'black', textAlign: 'left', fontSize: '14px', marginBottom: '6px', fontWeight: '600' },
   input: { padding: '14px', marginBottom: '18px', border: '1px solid #ccc', borderRadius: '10px', fontSize: '16px' },
-  button: { width: '40%', padding: '14px', background: '#b2d2fd', color: '#131313', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginBottom: '10px' },
+  button: { width: '50%', padding: '14px', background: '#b2d2fd', color: '#131313', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginBottom: '10px' },
   backButton: { position: 'absolute', lineHeight: '1', top: '32px', left: '24px', background: 'none', border: 'none', fontSize: '30px', cursor: 'pointer', marginBottom: '10px' },
   message: { textAlign: 'center', marginTop: '16px', fontSize: '14px' },
 };

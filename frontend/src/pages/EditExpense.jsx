@@ -120,7 +120,7 @@ const styles = {
   amountWrap: { position: 'relative' },
   dollar: { position: 'absolute', left: '12px', top: '12px', fontWeight: '600' },
   budgetInput: { width: '100%', padding: '12px 12px 12px 28px', marginBottom: '16px', border: '1px solid #ccc', borderRadius: '8px', fontSize: '15px', boxSizing: 'border-box' },
-  button: { width: '70%', padding: '14px', background: '#acd0ff', color: '#000000', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
+  button: { width: '70%', padding: '14px', background: '#acd0ff', color: '#000000', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '14px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
   message: { textAlign: 'center', marginTop: '12px', color: 'red' }
 };
 

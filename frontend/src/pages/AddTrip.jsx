@@ -100,17 +100,18 @@ function AddTrip({ onBack, onTripCreated }) {
 
 const styles = {
   page: {  minHeight: '100dvh', background: '#f7fafd', padding: '24px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
-  backButton: { position: 'absolute', top: '24px', left: '24px', background: 'none', border: 'none', fontSize: '28px', cursor: 'pointer', lineHeight: '1' },
+  backButton: { position: 'absolute', top: '20px', left: '24px', background: 'none', border: 'none', fontSize: '28px', cursor: 'pointer', lineHeight: '1' },
   title: { textAlign: 'center', fontSize: '20px', margin: '0 0 30px', fontWeight: '600', padding: '0 40px' },
   label: { textAlign: 'left', color: 'black', display: 'block', fontSize: '14px', marginBottom: '6px', fontWeight: '500' },
   input: { width: '100%', padding: '12px', border: '1px solid #ccc', borderRadius: '8px', fontSize: '15px', boxSizing: 'border-box' },
-  amountWrap: { position: 'relative' },
-  dollar: { position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', fontWeight: '600' },
-  limitRow: { display: 'flex', alignItems: 'center', marginBottom: '8px' },
+  amountWrap: { position: 'relative', flex: 1, minWidth: 0 },
+  dollar: { position: 'absolute', left: '8px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', fontWeight: '500' },
+  limitRow: { display: 'flex', width: '100%', alignItems: 'center', marginBottom: '8px', gap: '6px' },
+  categorySelect: { flex: 1, minWidth: 0, boxSizing: 'border-box', marginRight: '8px', padding: '12px', border: '1px solid #ccc', borderRadius: '8px', fontSize: '15px' },
+  limitInput: { flex: 1, width: '100%', boxSizing: 'border-box', padding: '12px 12px 12px 18px', border: '1px solid #ccc', borderRadius: '8px', fontSize: '15px' },
   addCategory: { background: 'none', border: 'none', color: '#244f85', cursor: 'pointer', marginBottom: '20px', fontSize: '14px', display: 'block' },
-  categorySelect: { flex: 2, marginRight: '8px', padding: '12px', border: '1px solid #ccc', borderRadius: '8px', fontSize: '15px' },
-  limitInput: { flex: 1, padding: '12px 12px 12px 24px', border: '1px solid #ccc', borderRadius: '8px', fontSize: '15px' },
-  button: { width: '70%', padding: '14px', background: '#acd0ff', color: '#000000', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
+  button: { width: '70%', padding: '14px', background: '#acd0ff', color: '#000000', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '14px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
+  message: { textAlign: 'center', marginTop: '16px' }
 };
 
 export default AddTrip;

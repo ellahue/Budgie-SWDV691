@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { PieChart, Pie, Tooltip, ResponsiveContainer} from 'recharts';
+import { PieChart, Pie, Legend, Tooltip, ResponsiveContainer} from 'recharts';
 
 function Dashboard({ trip_id, onBack, onEditTrip, onAddExpense, onAllExpenses }) {
   const [trip, setTrip] = useState(null);
@@ -108,11 +108,12 @@ function Dashboard({ trip_id, onBack, onEditTrip, onAddExpense, onAllExpenses })
               nameKey="name"
               cx="50%"
               cy="50%"
-              outerRadius={80}
-              label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+              outerRadius={50}
+              label={({ percent }) => `${(percent * 100).toFixed(0)}%`}
           >
           </Pie>
           <Tooltip formatter={(value) => `$${Number(value).toFixed(2)}`} />
+          <Legend layout="horizontal" wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
           </PieChart>
           </ResponsiveContainer>
       </div>
@@ -140,20 +141,20 @@ const styles = {
   page: {  minHeight: '100dvh', background: '#f7fafd', padding: '20px', maxWidth: '480px', margin: '0 auto', position: 'relative' },
   backButton: { position: 'absolute', top: '16px', left: '16px', background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer' },
   header: { textAlign: 'center', marginBottom: '16px' },
-  title: { textAlign: 'center', fontSize: '24px', letterSpacing: '0.4px', fontWeight: '700', marginBottom: '10px', color: '#001b72' },
+  title: { marginTop: '30px', textAlign: 'center', fontSize: '20px', letterSpacing: '0.4px', fontWeight: '700', marginBottom: '10px', color: '#001b72' },
   editLink: { textDecoration: 'underline', background: 'none', border: 'none', color: '#244f85', fontSize: '13px', cursor: 'pointer' },
   remainingBox: { background: "white", border: '1px solid #ddd', borderRadius: '10px', padding: '16px', textAlign: 'center', marginBottom: '12px' },
   remainingLabel: { color: "black", fontSize: '14px'},
-  remainingAmount: { fontSize: '28px', fontWeight: '700' },
+  remainingAmount: { fontSize: '22px', fontWeight: '700' },
   statsRow: { display: 'flex', gap: '10px', marginBottom: '16px' },
   statBox: { background: 'white', flex: 1, border: '1px solid #ddd', borderRadius: '8px', padding: '12px', textAlign: 'center' },
   statLabel: { fontSize: '14px', color: "black" },
   statValue: { fontSize: '16px', fontWeight: '500' },
-  primaryButton: { width: '70%', padding: '14px', background: '#b2d2fd', color: '#131313', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginBottom: '10px' },
+  primaryButton: { width: '70%', padding: '14px', marginTop: '15px', background: '#b2d2fd', color: '#131313', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '14px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginBottom: '10px' },
   sectionTitle: { color: 'black', textAlign: 'center', fontSize: '16px', margin: '10px 0' },
   chartContainer: { width: '100%', height: 300, display: 'flex', justifyContent: 'center' },
   noExpenses: { textAlign: 'center', color: '#888', margin: '16px 0' },
-  secondaryButton: { width: '70%', padding: '14px', background: '#244f85', color: '#f9f4f4', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #797979', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
+  secondaryButton: { width: '70%', padding: '14px', background: '#244f85', color: '#f9f4f4', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #797979', borderRadius: '10px', fontSize: '14px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
   overBudgetText: { color: '#e53935', fontWeight: '700', fontSize: '14px', marginTop: '4px' },
   warningBox: { position: 'fixed', bottom: '20px', left: '50%', transform: 'translateX(-50%)', background: '#fff5e0', border: '1px solid #e53935', borderRadius: '10px', padding: '12px 20px', textAlign: 'center', boxShadow: '0 2px 10px rgba(0,0,0,0.1)', zIndex: 100 },
   warningText: { margin: '0 0 8px', fontWeight: '600', color: '#c7312f' },

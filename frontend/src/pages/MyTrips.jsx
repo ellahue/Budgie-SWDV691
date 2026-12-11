@@ -5,8 +5,8 @@ function getBudgetColors(percentUsed, remaining) {
   const isApproaching = !isOver && percentUsed >= 85;
 
   return {
-    remaining: isOver ? '#f05754' : isApproaching ? '#abf82f' : '#3fb547',
-    progressFill: isOver ? '#fb908f' : isApproaching ? '#e2ffad' : '#99ffa0',
+    remaining: isOver ? '#f05754' : isApproaching ? '#c0d809' : '#3fb547',
+    progressFill: isOver ? '#fb908f' : isApproaching ? '#d5ff87' : '#99ffa0',
   };
 }
 
@@ -89,12 +89,12 @@ function MyTrips({ onAddTrip, onSelectTrip }) {
 
 const styles = {
   page: {  background: '#f7fafd', padding: '24px', maxWidth: '480px', margin: '0 auto' },
-  title: { textAlign: 'center', fontSize: '24px', letterSpacing: '0.4px', fontWeight: '700', marginBottom: '20px', color: '#001b72' },
-  addButton: { width: '70%', padding: '14px', background: '#acd0ff', color: '#000000', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
+  title: { textAlign: 'center', fontSize: '20px', letterSpacing: '0.4px', fontWeight: '700', marginBottom: '20px', color: '#001b72' },
+  addButton: { width: '70%', padding: '14px', background: '#acd0ff', color: '#000000', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '14px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
   card: { background: 'white', border: '1px solid #ccc', borderRadius: '5px', padding: '16px', marginBottom: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', cursor: 'pointer'},
   cardHeader: { display: 'flex', justifyContent: 'space-between', marginBottom: '10px' },
-  tripTitle: { color: 'black', fontWeight: '600', fontSize: '20px' },
-  remaining: { fontWeight: '600' },
+  tripTitle: { color: 'black', fontWeight: '600', fontSize: '16px' },
+  remaining: { fontWeight: '600', fontSize: '14px' },
   progressBar: { height: '6px', background: '#eee', borderRadius: '4px', overflow: 'hidden' },
   progressFill: { height: '100%' },
   percent: { textAlign: 'right', fontSize: '12px', color: '#333', marginTop: '4px' },

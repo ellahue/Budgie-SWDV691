@@ -62,12 +62,14 @@ function AllExpenses({ trip_id, onBack, onAddExpense, onEditExpense }) {
       {expenses.map(exp => (
         <div key={exp.expense_id} style={styles.expenseCard}>
           <div style={styles.expHeader}>
-            <span style={styles.expTitle}>{exp.title || exp.category}</span>
-            <span style={styles.expDate}>{formatDate(exp.date)}</span>
-          </div>
-          <div style={styles.expMeta}>Category: {exp.category}</div>
-          {exp.description && <div style={styles.expDesc}>{exp.description}</div>}
-          <div style={styles.expAmount}>-${exp.amount}</div>
+              <span style={styles.expTitle}>{exp.title || exp.category}</span>
+              <span style={styles.expAmount}>-${exp.amount}</span>
+            </div>
+            <div style={styles.expMeta}>
+              <span>Category: {exp.category}</span>
+              <span style={styles.expDate}>{formatDate(exp.date)}</span>
+            </div>
+            {exp.description && <div style={styles.expDesc}>{exp.description}</div>}
           <div style={styles.expActions}>
             <button onClick={() => onEditExpense(exp.expense_id)} style={styles.linkBtn}>Edit</button>
             <button onClick={() => handleDelete(exp.expense_id)} style={styles.linkBtn}>Delete</button>
@@ -87,15 +89,15 @@ const styles = {
   summary: { color: 'black', textAlign: 'center', marginBottom: '16px', fontSize: '14px' },
   totalSpent: { color: "#5a80fc", fontSize: '18px', fontWeight: '700', marginTop: '4px' },
   expenseCard: { border: "1px solid #ccc", background: '#ffffff', borderRadius: '8px', padding: '12px', marginBottom: '10px', position: 'relative', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)' },
-  expHeader: { display: 'flex', justifyContent: 'space-between', fontWeight: '600' },
+  expHeader: { display: 'flex', justifyContent: 'space-between', fontWeight: '600', alignItems: 'center' },
   expTitle: { color: "#000000", fontSize: '16px' },
   expDate: { fontSize: '13px', color: '#666' },
-  expMeta: { fontSize: '14px', color: '#555', marginTop: '4px' },
+  expMeta: { fontSize: '14px', color: '#555', marginTop: '4px', display: 'flex', justifyContent: 'space-between' },
   expDesc: { fontSize: '13px', color: '#777', marginTop: '2px' },
-  expAmount: { color: "#5a80fc", position: 'absolute', right: '12px', top: '36px', fontWeight: '600' },
+  expAmount: { color: "#5a80fc", fontWeight: '600' },
   expActions: { textAlign: 'right', marginTop: '8px' },
   linkBtn: { background: 'none', border: 'none', color: '#244f85', fontSize: '13px', cursor: 'pointer', marginLeft: '10px' },
-  addButton: { width: '70%', padding: '14px', background: '#acd0ff', color: '#000000', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
+  addButton: { width: '70%', padding: '14px', background: '#acd0ff', color: '#000000', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)', border: '1px solid #7eb8ff', borderRadius: '10px', fontSize: '14px', fontWeight: '600', cursor: 'pointer', alignSelf: 'center', marginTop: '10px', marginBottom: '20px' },
 };
 
 export default AllExpenses;
